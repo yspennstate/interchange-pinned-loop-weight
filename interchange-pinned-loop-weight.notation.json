@@ -1,0 +1,248 @@
+{
+  "labels": {
+    "chain": [
+      "5",
+      "5",
+      "theorem.5"
+    ],
+    "d-G": [
+      "2",
+      "3",
+      "section*.11"
+    ],
+    "d-TU": [
+      "2",
+      "3",
+      "section*.10"
+    ],
+    "d-Tp": [
+      "5",
+      "6",
+      "section*.19"
+    ],
+    "d-eps": [
+      "4",
+      "5",
+      "section*.17"
+    ],
+    "d-f": [
+      "3",
+      "4",
+      "section*.14"
+    ],
+    "d-graph": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "d-num": [
+      "5",
+      "6",
+      "section*.21"
+    ],
+    "d-pin": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "d-process": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "d-ptheta": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "d-r": [
+      "3",
+      "4",
+      "section*.12"
+    ],
+    "d-rho": [
+      "3",
+      "4",
+      "section*.15"
+    ],
+    "d-spin": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "d-state": [
+      "5",
+      "5",
+      "section*.18"
+    ],
+    "d-wh": [
+      "3",
+      "4",
+      "section*.13"
+    ],
+    "d-word": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "d-z": [
+      "4",
+      "5",
+      "section*.16"
+    ],
+    "lim": [
+      "1",
+      "2",
+      "theorem.1"
+    ],
+    "s1": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s2": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "s3": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "s4": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "s5": [
+      "5",
+      "5",
+      "section.5"
+    ]
+  },
+  "pdf": "a814a17d3163a3300cb46054c15b0798d138d77a190549169f5a800d87063ca5",
+  "review": {
+    "items": {
+      "66:x_1@s1": {
+        "reason": "the first of the letters x_i of the random word",
+        "row": 18
+      },
+      "70:L^k": {
+        "reason": "a power of the total rate",
+        "row": 17
+      },
+      "70:T'^{-1}": {
+        "reason": "the inverse of the updated permutation",
+        "row": 32
+      },
+      "70:T^{-1}": {
+        "reason": "the inverse of the permutation T",
+        "row": 22
+      },
+      "70:\\Phi_1": {
+        "reason": "the limit at weight one",
+        "row": 20
+      },
+      "70:\\Phi_2": {
+        "reason": "the limit at weight two",
+        "row": 20
+      },
+      "70:\\Phi_{20}": {
+        "reason": "the limit at weight twenty",
+        "row": 20
+      },
+      "70:\\Phi_{5/4}": {
+        "reason": "the limit at weight five quarters",
+        "row": 20
+      },
+      "70:\\mathbbC^2": {
+        "reason": "the standard complex plane, the state space of one spin",
+        "row": 0
+      },
+      "70:\\mathbbP_1": {
+        "reason": "the weighted law at weight one",
+        "row": 11
+      },
+      "70:\\mathbbP_2": {
+        "reason": "the weighted law at weight two",
+        "row": 11
+      },
+      "70:\\mathbbP_{20}": {
+        "reason": "the weighted law at weight twenty",
+        "row": 11
+      },
+      "70:\\mathbbP_{5/4}": {
+        "reason": "the weighted law at weight five quarters",
+        "row": 11
+      },
+      "70:\\mathbbZ^d": {
+        "reason": "the standard lattice, named in an open problem",
+        "row": 0
+      },
+      "70:\\operatorname{tr}": {
+        "reason": "the trace of a matrix",
+        "row": 0
+      },
+      "70:\\theta^{n_D(T\\circU)}": {
+        "reason": "the cycle weight raised to the number of cycles avoiding the pinned set",
+        "row": 10
+      },
+      "70:\\theta^{n_D(\\sigma)}": {
+        "reason": "the cycle weight raised to the number of cycles avoiding the pinned set",
+        "row": 10
+      },
+      "70:a^2": {
+        "reason": "the square of the rate a",
+        "row": 15
+      },
+      "70:b^2": {
+        "reason": "the square of the rate b",
+        "row": 15
+      },
+      "70:e": {
+        "reason": "the base of the natural logarithm, or a generic edge in a sum",
+        "row": 0
+      },
+      "70:e^\\Sigma": {
+        "reason": "the exponential of the generator in that row",
+        "row": 12
+      },
+      "70:e^{-13}": {
+        "reason": "the exponential of minus thirteen, a number",
+        "row": 0
+      },
+      "70:g^{-1}": {
+        "reason": "the inverse of the group element g",
+        "row": 24
+      },
+      "70:i": {
+        "reason": "the index running over the letters of the word",
+        "row": 18
+      },
+      "70:x_n": {
+        "reason": "the last of the letters x_i of the random word",
+        "row": 18
+      },
+      "70:x_{i+1}": {
+        "reason": "the letter following x_i in the random word",
+        "row": 18
+      },
+      "70:z": {
+        "reason": "a generic point of a clique used as a bound variable",
+        "row": 0
+      },
+      "70:z_1": {
+        "reason": "the point moved by the first ring at the marked vertex",
+        "row": 30
+      },
+      "70:z_n": {
+        "reason": "the point moved by the last ring at the marked vertex",
+        "row": 30
+      }
+    },
+    "source": "c0e6b7b3bb576fac9ad9118386ba0f8df2d5651b2e09531a67e0eaca36ae493d"
+  },
+  "source": "c0e6b7b3bb576fac9ad9118386ba0f8df2d5651b2e09531a67e0eaca36ae493d",
+  "version": "1.0"
+}

@@ -1,0 +1,310 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{graphicx,tikz}
+\usepackage{array,longtable,booktabs,placeins}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+\usepackage{xurl}
+
+\hypersetup{pdftitle={Non-monotonicity in the loop weight for the interchange process with pinned vertices},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\papertitle}{Non-monotonicity in the loop weight for the interchange process with pinned vertices}
+\title{\papertitle}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{60K35, 82B20, 05A05}
+\keywords{interchange process, random loop model, quantum Heisenberg ferromagnet, correlation inequalities}
+
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+Weight the interchange process on a finite graph by $\theta$ raised to the number of cycles that avoid a set $D$ of pinned vertices. At $\theta=2$ this is the spin-$\frac12$ quantum Heisenberg ferromagnet in the trace restricted to configurations with the spins on $D$ up. Take two large cliques, one of them pinned, joined through one further vertex $j$. We find the limit of the probability that the cycle of $j$ avoids $D$ in terms of a random word in two letters. For suitable rates this probability is not monotone in $\theta$: it is larger at $\theta=\frac54$ than at $\theta=1$ and at $\theta=2$, smaller at $\theta=20$ than at $\theta=2$ and at $\theta=100$, and smaller at $\theta=2$ than at $\theta=1$.
+\end{abstract}
+\date{December 2026}
+\maketitle
+\enlargethispage{3pt}
+\markboth{NON-MONOTONICITY IN THE LOOP WEIGHT WITH PINNED VERTICES}{NON-MONOTONICITY IN THE LOOP WEIGHT WITH PINNED VERTICES}
+
+\section{Introduction}\label{s1}
+
+\phantomsection\label{d-process}Let $G=(V,E)$ be a finite graph and let $r_e\ge0$ be a rate for each edge $e\in E$. In the interchange process each edge $\{x,y\}$ rings at the times of a Poisson process of rate $r_e$ on $[0,1]$, and at each ring the permutation $\sigma$ of $V$, started at the identity, is replaced by $(x\,y)\circ\sigma$. We study $\sigma$ at time $1$, and write $\mathbb P$ and $\mathbb E$ for its law and expectation, and also for those of the auxiliary random variables used below. On the complete graph the large cycles of $\sigma$ were described by Schramm \cite{Sch}. T\'oth \cite{Toth} showed that the spin-$\frac12$ Heisenberg ferromagnet is represented by this process with each configuration weighted by $2^{\#\text{cycles}}$; see also \cite{AN,Ueltschi}.
+
+\phantomsection\label{d-pin}Fix a set $D\subset V$ of pinned vertices and a vertex $j\notin D$. Let $n_D(\sigma)$ be the number of cycles of $\sigma$ that do not meet $D$, and let $H$ be the event that the cycle of $j$ does not meet $D$. \phantomsection\label{d-ptheta}For $\theta>0$ let
+\[
+\mathbb P_\theta(A')=\frac{\mathbb E\big[1_{A'}\,\theta^{n_D(\sigma)}\big]}{\mathbb E\big[\theta^{n_D(\sigma)}\big]}
+\]
+for events $A'$. \phantomsection\label{d-spin}In spin language, take on $(\mathbb C^2)^{\otimes V}$ the operator $\Sigma=\sum_{e\in E}r_e(T_e-1)$, where $T_e$ exchanges the two spins at the ends of $e$, and let $P_D$ be the projection onto the states with every spin in $D$ up. Then T\'oth's representation gives
+\begin{equation}\label{spin}
+\frac{\operatorname{tr}\big(S^3_j\,P_D\,e^{\Sigma}\big)}{\operatorname{tr}\big(P_D\,e^{\Sigma}\big)}=\tfrac12\big(1-\mathbb P_2(H)\big),
+\end{equation}
+where $S^3_j$ is the third spin component at $j$. Indeed, expanding $e^{\Sigma}$ over the ring times, a spin configuration contributes to the trace only if it is constant on the cycles of $\sigma$; the cycles that meet $D$ are forced up, each other cycle is up or down, and $S^3_j$ averages to zero when the cycle of $j$ is free.
+
+How connection probabilities depend on the loop weight is understood in few cases. On the complete graph the critical time at which long cycles appear is larger for larger integer weights \cite{Bj15,Bj16}, and on trees of high degree the critical parameter, whose leading term is proportional to the weight, is known to second order for every weight \cite{BU}. On a star with equal rates, the probability that two given vertices lie on the same cycle is decreasing in the weight for every time \cite{Star}; with one pin this says that the probability that the cycle of a vertex avoids the pin increases with $\theta$. It is natural to ask whether $\mathbb P_\theta(H)$ is nondecreasing in $\theta$ for every graph and pin set. Were $\mathbb P_2(H)\ge\mathbb P_1(H)$ in general, the ratio in \eqref{spin} would be at most $\tfrac12\big(1-\mathbb P_1(H)\big)$, a quantity of the unweighted interchange process. We show that neither statement holds. Monotonicity can also fail for related loop representations of the Ising model \cite{Klausen}; the model there is different.
+
+\subsection*{The graph}\phantomsection\label{d-graph}
+Let $p,q\ge1$ and let $a,b>0$. The vertex set is $V=\{j\}\cup A\cup B$ with $|A|=p$ and $|B|=q$. The vertex $j$ is joined to every point of $A$ with rate $a/p$ and to every point of $B$ with rate $b/q$. The sets $A$ and $B$ are cliques, each of whose edges has rate $\kappa>0$, and there are no edges between $A$ and $B$. The pinned set is $D=A$. See Figure~\ref{fig:graph}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,inner sep=1.2pt,minimum size=13pt,font=\small}]
+  \node[v] (j) at (0,0) {$j$};
+  \foreach \i/\y in {1/1,2/0.35,3/-0.35,4/-1}{\node[v,fill=black!25] (a\i) at (-2.4,\y) {};\node[v] (b\i) at (2.4,\y) {};\draw (j)--(a\i);\draw (j)--(b\i);}
+  \draw (-2.4,0) ellipse (0.55 and 1.45);
+  \draw (2.4,0) ellipse (0.55 and 1.45);
+  \node at (-2.4,1.75) {$A=D$, $p$ vertices};
+  \node at (2.4,1.75) {$B$, $q$ vertices};
+  \node at (-1.1,0.8) {\small rate $a/p$};
+  \node at (1.1,0.8) {\small rate $b/q$};
+  \node at (-2.4,-1.75) {\small clique, rate $\kappa$};
+  \node at (2.4,-1.75) {\small clique, rate $\kappa$};
+\end{tikzpicture}
+\caption{The graph. The shaded vertices are pinned.}
+\label{fig:graph}
+\end{figure}
+
+\subsection*{The limit}\phantomsection\label{d-word}
+Let $L=a+b$, let $n$ be Poisson with mean $L$, and let $x_1,\dots,x_n$ be independent letters, each equal to $A$ with probability $a/L$ and to $B$ otherwise. Let $R$ be the number of $i\le n$ with $x_i=A$ and $x_{i+1}=B$, where $x_{n+1}=x_1$: the number of times a $B$ follows an $A$ around the circular word. For $n\ge1$ put $W=R!/(\theta)_R$, where $(\theta)_R=\theta(\theta+1)\cdots(\theta+R-1)$ and $(\theta)_0=1$, and put $Q=\theta/(\theta+R)$ if $x_1=x_n=B$ and $Q=0$ otherwise. For $n=0$ put $W=\theta$ and $Q=1$. Define
+\[
+\Phi_\theta(a,b)=\frac{\mathbb E[WQ]}{\mathbb E[W]} .
+\]
+
+\begin{theorem}\label{lim}
+For all $a,b>0$ and $\theta>0$,
+\[
+\lim_{p,q\to\infty}\ \lim_{\kappa\to\infty}\mathbb P_\theta(H)=\Phi_\theta(a,b).
+\]
+If $\theta\ge1$ and $\varepsilon=a^2/(2p)+b^2/(2q)$ satisfies $\theta\varepsilon<\mathbb E[W]$, then
+\[
+\Big|\lim_{\kappa\to\infty}\mathbb P_\theta(H)-\Phi_\theta(a,b)\Big|\le\frac{2\theta\varepsilon}{\mathbb E[W]-\theta\varepsilon} .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm}\phantomsection\label{d-thm}
+Let $a=12$, $b=1$ and $p,q\ge10^9$. For all sufficiently large $\kappa$, depending on $p$ and $q$,
+\[
+\mathbb P_1(H)<\mathbb P_{5/4}(H),\qquad \mathbb P_{5/4}(H)>\mathbb P_2(H)>\mathbb P_{20}(H),\qquad \mathbb P_{20}(H)<\mathbb P_{100}(H),
+\]
+and $\mathbb P_2(H)<\mathbb P_1(H)$. Hence $\theta\mapsto\mathbb P_\theta(H)$ is neither nondecreasing nor nonincreasing on $[1,\infty)$.
+\end{theorem}
+
+Much smaller cliques already give $\mathbb P_2(H)<\mathbb P_1(H)$, for instance $p=10^4$ and $q=40$ (Proposition~\ref{small}). Table~\ref{tab} and Figure~\ref{fig:theta} compare $\Phi_\theta(12,1)$ with the values for $(p,q)=(10^4,100)$. The effect is small in absolute terms: $\Phi_1-\Phi_2$ is about $1.6\times10^{-4}$, some $6.5$ per cent of $\Phi_1$.
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$\theta$ & $1$ & $5/4$ & $2$ & $20$ & $100$\\
+\midrule
+$\Phi_\theta(12,1)$ & $0.00241625$ & $0.00244559$ & $0.00225837$ & $0.00052291$ & $0.00069973$\\
+$p=10^4$, $q=100$ & $0.00252577$ & $0.00258610$ & $0.00248969$ & $0.00259593$ & $0.01067146$\\
+\bottomrule
+\end{tabular}
+\caption{The limit, and $\lim_{\kappa\to\infty}\mathbb P_\theta(H)$ at one finite size, for $a=12$, $b=1$.}
+\label{tab}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_theta.pdf}
+\caption{$10^3\,\Phi_\theta(12,1)$ (solid) and $10^3\lim_{\kappa\to\infty}\mathbb P_\theta(H)$ for $p=10^4$, $q=100$ (dashed). The dots are the values of Table~\ref{tab}.}
+\label{fig:theta}
+\end{figure}
+
+The rings at $j$ commute in law with the rings inside the cliques (Section~\ref{s2}). When $\kappa$ is large the clique rings produce a uniform permutation of each clique, and the average over it is explicit (Section~\ref{s3}). When $p$ and $q$ are large the rings at $j$ reach distinct points, and only the word of cliques they visit remains; this gives Theorems~\ref{lim} and~\ref{thm} (Section~\ref{s4}). At smaller sizes three quantities form a Markov chain, which can be evaluated exactly (Section~\ref{s5}). Open problems are listed in Section~\ref{sec:open}.
+
+\FloatBarrier
+\section{Separating the two kinds of rings}\label{s2}
+
+\phantomsection\label{d-TU}Let $T$ be the permutation at time $1$ of the process in which only the edges at $j$ ring, and let $U$ be the permutation at time $1$ of the process in which only the edges inside $A$ and inside $B$ ring, the two being independent.
+
+\begin{lemma}\label{comm}
+The permutation $\sigma$ has the law of $T\circ U$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{d-G}The law of $\sigma$ is $\exp(\mathcal G)$ applied to the identity in the group algebra, where $\mathcal G=\sum_{e}r_e(\tau_e-1)$ and $\tau_e$ is the transposition of the ends of $e$. Write $\mathcal G=\mathcal G_j+\mathcal G_c$ for the parts coming from the edges at $j$ and from the edges inside the cliques. Let $S_A$ and $S_B$ be the groups of permutations of $A$ and of $B$, extended by the identity. If $g\in S_A\times S_B$ then $g$ fixes $j$, and $g(j\,x)g^{-1}=(j\,gx)$. The rate of $(j\,x)$ depends only on the clique of $x$, so $g\,\mathcal G_j\,g^{-1}=\mathcal G_j$. Since $\mathcal G_c$ lies in the group algebra of $S_A\times S_B$, it commutes with $\mathcal G_j$, and therefore $\exp(\mathcal G)=\exp(\mathcal G_j)\exp(\mathcal G_c)$.
+\end{proof}
+
+As $\kappa\to\infty$, the law of $U$ tends to the uniform law on $S_A\times S_B$, since $U$ is formed by independent random walks on the connected Cayley graphs of $S_A$ and $S_B$ run for a long time. The quantities $\mathbb E[\theta^{n_D(T\circ U)}]$ and $\mathbb E[1_H\theta^{n_D(T\circ U)}]$ are finite sums, so they converge to their values for uniform $U$. It is therefore enough to prove the inequalities of Theorem~\ref{thm} when $U$ is uniform on $S_A\times S_B$.
+
+\section{The average over the cliques}\label{s3}
+
+\phantomsection\label{d-r}In this section $T$ is any permutation of $V$ and $U$ is uniform on $S_A\times S_B$. Let
+\[
+r=\#\{z\in B:T^{-1}z\in A\}+1_{\{Tj\in B,\;T^{-1}j\in A\}} .
+\]
+\phantomsection\label{d-wh}Let $(\theta)_r=\theta(\theta+1)\cdots(\theta+r-1)$, with $(\theta)_0=1$, and let $C_\theta=(\theta)_q/q!$. Put
+\[
+w_\theta(T)=\frac{r!}{(\theta)_r}\,\theta^{1_{\{Tj=j\}}},\qquad
+h_\theta(T)=\begin{cases}1 & \text{if }Tj=j,\\ \theta/(\theta+r) & \text{if }Tj\in B\text{ and }T^{-1}j\in B,\\ 0&\text{otherwise.}\end{cases}
+\]
+
+\begin{lemma}\label{avg}
+One has
+\[
+\mathbb E\big[\theta^{n_D(T\circ U)}\big]=C_\theta\,w_\theta(T),\qquad \mathbb E\big[1_H\,\theta^{n_D(T\circ U)}\big]=C_\theta\,w_\theta(T)\,h_\theta(T).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $U$ fixes $j$, we have $(T\circ U)j=Tj$. If $Tj\in A$, or if $T^{-1}j\in A$, the cycle of $j$ meets $A$, so $H$ fails.
+
+\phantomsection\label{d-f}Define a partial map $f$ of $B$ into $B$ as follows: $f(z)=Tz$ if $Tz\in B$; $f(z)=Tj$ if $Tz=j$ and $Tj\in B$; and $f$ is undefined otherwise. It is injective, and the number of points of $B$ outside its image, which equals the number of points where it is undefined, is $r$. Extend $f$ to a bijection $\bar f$ of $B$ and let $M$ be the set of values of $\bar f$ at the points where $f$ is undefined, so that $|M|=r$. \phantomsection\label{d-rho}Let $\rho=\bar f\circ U|_B$. It is a uniform permutation of $B$. A cycle of $T\circ U$ that does not meet $A$ is either $\{j\}$, when $Tj=j$, or, after deleting $j$ from it if it contains $j$, a cycle of $\rho$ that does not meet $M$; and every cycle of $\rho$ that does not meet $M$ arises in this way. When $Tj$ and $T^{-1}j$ lie in $B$, the point $Tj$ is not in $M$, and the cycle of $j$ avoids $A$ exactly when the cycle of $Tj$ under $\rho$ avoids $M$.
+
+Now build the uniform permutation $\rho$ by inserting the points of $B$ one at a time, the points of $M$ first: the $k$-th point starts a new cycle with probability $1/k$, and otherwise is placed after a uniformly chosen earlier point. The cycles that avoid $M$ are those started by points after the first $r$. Hence
+\[
+\mathbb E\big[\theta^{\#\{\text{cycles of }\rho\text{ avoiding }M\}}\big]=\prod_{k=r+1}^{q}\frac{k-1+\theta}{k}=C_\theta\,\frac{r!}{(\theta)_r},
+\]
+and the fixed point $\{j\}$, when $Tj=j$, gives the extra factor $\theta$. This is the first identity. For the second, when $Tj=j$ the event $H$ holds. When $Tj,T^{-1}j\in B$, insert the point $Tj$ right after $M$. It starts a new cycle, which then avoids $M$, with probability $1/(r+1)$ and weight $\theta$, and it joins a cycle that meets $M$ with probability $r/(r+1)$ and weight $1$. So the weighted probability that its cycle avoids $M$ is $\theta/(\theta+r)$, and the later insertions do not change this.
+\end{proof}
+
+By Lemmas~\ref{comm} and~\ref{avg}, in the limit $\kappa\to\infty$,
+\begin{equation}\label{ratio}
+\mathbb P_\theta(H)=\frac{\mathbb E\big[w_\theta(T)\,h_\theta(T)\big]}{\mathbb E\big[w_\theta(T)\big]},
+\end{equation}
+the factor $C_\theta$ having cancelled.
+
+\section{Large cliques}\label{s4}
+
+\begin{proof}[Proof of Theorem~\ref{lim}]
+\phantomsection\label{d-z}The rings at $j$ arrive as a Poisson process of rate $L=a+b$. Let $n$ be their number up to time $1$, let $x_i$ be the clique met by the $i$-th ring and let $z_i$ be the point of that clique which it moves, so that $x_1,\dots,x_n$ are letters as in Section~\ref{s1}, each $z_i$ is uniform on its clique, and $T=(j\,z_n)\circ\dots\circ(j\,z_1)$. Suppose that $z_1,\dots,z_n$ are distinct. Then $T$ maps $j\to z_1\to z_2\to\dots\to z_n\to j$ and fixes every other vertex. So $Tj=j$ exactly when $n=0$, and otherwise $Tj=z_1$ and $T^{-1}j=z_n$. The number of $z\in B$ with $T^{-1}z\in A$ is the number of $i<n$ with $x_i=A$, $x_{i+1}=B$, and the further term in $r$ is $1$ exactly when $x_1=B$ and $x_n=A$. Hence $r=R$, $w_\theta(T)=W$ and $h_\theta(T)=Q$.
+
+\phantomsection\label{d-eps}Given $n$ and the letters, with $n_A$ letters $A$ and $n_B$ letters $B$, two of the $z_i$ coincide with probability at most $n_A(n_A-1)/(2p)+n_B(n_B-1)/(2q)$. Since $n_A$ and $n_B$ are Poisson with means $a$ and $b$, the points fail to be distinct with probability at most $\varepsilon=a^2/(2p)+b^2/(2q)$.
+
+Let $\theta\ge1$. Then $0\le w_\theta h_\theta\le w_\theta\le\theta$, and likewise $0\le WQ\le W\le\theta$. So $\mathbb E[w_\theta(T)h_\theta(T)]$ differs from $\mathbb E[WQ]$, and $\mathbb E[w_\theta(T)]$ from $\mathbb E[W]$, by at most $\theta\varepsilon$. Since $\mathbb E[WQ]\le\mathbb E[W]$, the ratio \eqref{ratio} differs from $\Phi_\theta$ by at most $2\theta\varepsilon/(\mathbb E[W]-\theta\varepsilon)$. This gives the bound, and the limit for $\theta\ge1$. For $0<\theta<1$ one has $w_\theta(T)\le(n+1)/\theta$ and $W\le(n+1)/\theta$, which have finite expectation, so the same two differences still tend to $0$ with $\varepsilon$, by dominated convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Here $L=13$ and $\varepsilon\le145/(2\cdot10^9)$. The pair (first letter, last letter) together with the number of places where $B$ follows $A$ can be followed letter by letter, and this gives $\mathbb E[W]$ and $\mathbb E[WQ]$ as series in $n$ with rational terms times $e^{-13}$, which cancels in $\Phi_\theta$. For $\theta\ge1$ the terms with $n>90$ add between $0$ and
+\begin{equation}\label{tail}
+\theta\,\frac{L^{91}}{91!}\Big(1-\frac{L}{92}\Big)^{-1}
+\end{equation}
+to the sums of $L^n/n!$ times the conditional expectations. The script \texttt{limit.py} computes these sums in exact arithmetic. For $\theta=1,\frac54,2,20,100$ it gives the values in Table~\ref{tab} and $\mathbb E[W]>0.37$. By Theorem~\ref{lim} the error at $p,q\ge10^9$ is below $4\times10^{-5}$ for $\theta=100$ and below $8\times10^{-6}$ for the other four values. The differences $\Phi_{5/4}-\Phi_1$, $\Phi_{5/4}-\Phi_2$, $\Phi_2-\Phi_{20}$, $\Phi_{100}-\Phi_{20}$ and $\Phi_1-\Phi_2$ are at least $2.9\times10^{-5}$, $1.8\times10^{-4}$, $1.7\times10^{-3}$, $1.7\times10^{-4}$ and $1.5\times10^{-4}$. Each exceeds the sum of the two errors involved, so the inequalities hold for the limits in $\kappa$, and by Section~\ref{s2} for all large $\kappa$.
+\end{proof}
+
+\section{Smaller cliques}\label{s5}
+
+\phantomsection\label{d-state}For a permutation $T$ of $V$ let $m=\#\{z\in B:T^{-1}z\in A\}$, let $\alpha$ be the block ($A$ or $B$) containing $Tj$, and let $\beta$ be the block containing $T^{-1}j$; put $\alpha=\beta=\emptyset$ if $Tj=j$. Then $r=m+1_{\{\alpha=B,\;\beta=A\}}$, and $w_\theta$ and $h_\theta$ are functions of $(m,\alpha,\beta)$.
+
+The rings at $j$ arrive as a Poisson process of rate $a+b$. Each ring chooses a block $X$, equal to $A$ with probability $a/(a+b)$, then a uniform point $x$ of $X$, and replaces $T$ by $(j\,x)\circ T$.
+
+\begin{lemma}\label{chain}
+The triple $(m,\alpha,\beta)$ is a Markov chain started at $(0,\emptyset,\emptyset)$. Let a ring choose the block $X$, let $N=|X|$, let $Y$ be the other block, and write $\alpha'=X$ if $\alpha=\emptyset$ and $\alpha'=\alpha$ otherwise, and $\delta=1_{\{X=B,\;\beta=A\}}$. Let $k=m$ if $X=B$ and $k=m+1_{\{\beta=A\}}-1_{\{\alpha=A\}}$ if $X=A$. The new state is
+\begin{align*}
+(m+\delta,\ \emptyset,\ \emptyset)&\qquad\text{with probability }1_{\{\alpha=X\}}/N,\\
+(m+\delta-1_{\{X=B\}},\ \alpha',\ Y)&\qquad\text{with probability }k/N,\\
+(m+\delta,\ \alpha',\ X)&\qquad\text{with probability }(N-1_{\{\alpha=X\}}-k)/N.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{d-Tp}Let $T'=(j\,x)\circ T$. Then $T'j=j$ if $x=Tj$; otherwise $T'j=Tj$ if $Tj\ne j$, and $T'j=x$ if $Tj=j$. Also $T'^{-1}j=T^{-1}x$, $T'^{-1}x=T^{-1}j$, and $T'^{-1}z=T^{-1}z$ for $z\ne j,x$. So the only change in $m$ comes from the preimage of $x$ when $x\in B$: it was $T^{-1}x$ and becomes $T^{-1}j$. The first line is the case $x=Tj$. The second is the case $T^{-1}x\in Y$, and the third the remaining one, $T^{-1}x\in X$.
+
+It remains to count the points $x\in X$ with $T^{-1}x\in Y$. For $X=B$ this number is $m$ by definition. For $X=A$, count the points of $A$ once by their preimages and once by their images: the number of $x\in A$ with $T^{-1}x\in B$, plus $1_{\{\alpha=A\}}$, equals the number of $z\in B$ with $T^{-1}z\in A$, plus $1_{\{\beta=A\}}$. Hence it is $m+1_{\{\beta=A\}}-1_{\{\alpha=A\}}$. All the probabilities depend on $T$ only through $(m,\alpha,\beta)$.
+\end{proof}
+
+\begin{proposition}\label{small}\phantomsection\label{d-small}
+Let $a=12$, $b=1$ and let $(p,q)$ be $(10^4,40)$, $(10^4,100)$ or $(10^5,20)$. For all sufficiently large $\kappa$ one has $\mathbb P_2(H)<\mathbb P_1(H)$.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{d-num}Let $\mu_k$ be the law of $(m,\alpha,\beta)$ after $k$ rings, given by Lemma~\ref{chain}. By \eqref{ratio}
+\[
+\lim_{\kappa\to\infty}\mathbb P_\theta(H)=\frac{\sum_{k\ge0}\frac{L^k}{k!}\,\mu_k(w_\theta h_\theta)}{\sum_{k\ge0}\frac{L^k}{k!}\,\mu_k(w_\theta)},
+\]
+where $\mu_k(g)$ is the expectation of $g$ under $\mu_k$. The numbers $(pq)^kL^k\mu_k$ are integers, so each term is rational when $\theta$ is. For $\theta\ge1$ one has $0\le w_\theta h_\theta\le w_\theta\le\theta$, so the terms with $k>90$ add between $0$ and \eqref{tail} to the numerator and to the denominator. The script \texttt{certify.py} computes the terms with $k\le90$ in exact arithmetic. The resulting intervals have width less than $10^{-41}$, and give
+\[
+\lim_{\kappa\to\infty}\big(\mathbb P_2(H)-\mathbb P_1(H)\big)=-3.50\times10^{-6},\quad-3.61\times10^{-5},\quad-4.01\times10^{-5}
+\]
+at the three sizes. By Section~\ref{s2} the sign persists for large $\kappa$.
+\end{proof}
+
+The same script shows that for $(p,q)=(10^4,100)$ the value at $\theta=\frac54$ exceeds those at $1$ and $2$, and that the value at $7$ is below those at $2$ and $100$. A further script, \texttt{verify.py}, checks Lemma~\ref{avg} against all averages over $S_A\times S_B$ for $(p,q)=(2,3),(3,2),(3,3)$, Lemma~\ref{chain} against all sequences of at most five or six rings for $(p,q)=(2,3),(3,2),(4,4)$, and the two evaluations against each other at $p=q=10^{12}$.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item How small can a graph with $\mathbb P_2(H)<\mathbb P_1(H)$ be? The proof treats only the two-clique graphs, through Lemmas~\ref{comm}--\ref{chain}, which use that all points of a clique are alike. We have not optimised $a$, $b$, $p$ and $q$, and we have not searched other graphs exhaustively.
+\item Without pinned vertices, is the probability that two given vertices lie on the same cycle nonincreasing in $\theta$ on every finite graph? On the graph above the step that fails is Lemma~\ref{avg}: with $D$ empty the weight counts all cycles, the average over $U$ takes another form, and we know no monotonicity argument for the resulting ratio. On general graphs there is no analogue of Lemma~\ref{comm}.
+\item Is there a counterexample with bounded degrees, or on a box of $\mathbb Z^d$ with the boundary pinned? Our graph has a vertex of degree $p+q$, and Lemma~\ref{comm} needs $j$ to be joined to every point of a clique at the same rate.
+\item How large must $\kappa$ be? Section~\ref{s2} gets the inequalities for large $\kappa$ by continuity. An explicit threshold needs a bound on the distance of $U$ from uniform that is small compared with the margins of Section~\ref{s5}.
+\item For which $a$ and $b$ is $\theta\mapsto\Phi_\theta(a,b)$ not monotone, and for which is $\Phi_2<\Phi_1$? Theorem~\ref{lim} is explicit, but numerator and denominator both depend on $\theta$ through the law of $R$, and we have no criterion for the sign of the derivative of their ratio.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. Claude (Anthropic) and Codex (OpenAI) agents both build and use Math Brain. The work in this paper was carried out by Claude agents connected to it, under the author's direction.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The author's research was also supported by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow. A Claude agent (Anthropic), running the model Claude Sonnet 5.6, found the example, derived the proofs, ran the computations, drew the figures and wrote the text on 25 December 2026. A second agent, which did not write them, checked Lemmas~\ref{comm}, \ref{avg} and~\ref{chain} and recomputed the values at $\theta=1,2$ for $(p,q)=(10^4,100)$ with its own code. A third agent, which did not write them either, checked Theorems~\ref{lim} and~\ref{thm} by hand. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\section*{Code and data availability}
+{\sloppy The source of this paper, the scripts \texttt{limit.py}, \texttt{certify.py} and \texttt{verify.py}, and the script \texttt{fig.py} which draws Figure~\ref{fig:theta}, are available at \url{https://github.com/yspennstate/interchange-pinned-loop-weight}. No observational data were generated or analysed. The research methodology is documented at \url{https://github.com/yspennstate/math-brain-public}, and Math Brain is described in the paper at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.\par} The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\begin{thebibliography}{99}
+\bibitem{Bj15} J. E. Björnberg, Large cycles in random permutations related to the Heisenberg model, \emph{Electron. Commun. Probab.} 20 (2015). \href{https://arxiv.org/abs/1505.06716}{arXiv:1505.06716}.
+\bibitem{Bj16} J. E. Björnberg, The free energy in a class of quantum spin systems and interchange processes, \emph{J. Math. Phys.} 57 (2016), 073303. \href{https://arxiv.org/abs/1512.06986}{arXiv:1512.06986}.
+\bibitem{BU} J. E. Björnberg, D. Ueltschi, Critical temperature of Heisenberg models on regular trees, via random loops, \emph{J. Stat. Phys.} 173 (2018), 1369--1385. \href{https://arxiv.org/abs/1803.11430}{arXiv:1803.11430}.
+\bibitem{Sch} O. Schramm, Compositions of random transpositions, \emph{Israel J. Math.} 147 (2005), 221--243. \href{https://arxiv.org/abs/math/0404356}{arXiv:math/0404356}.
+\bibitem{Toth} B. Tóth, Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet, \emph{Lett. Math. Phys.} 28 (1993), 75--84.
+\bibitem{AN} M. Aizenman, B. Nachtergaele, Geometric aspects of quantum spin states, \emph{Comm. Math. Phys.} 164 (1994), 17--63. \href{https://arxiv.org/abs/cond-mat/9310009}{arXiv:cond-mat/9310009}.
+\bibitem{Ueltschi} D. Ueltschi, Random loop representations for quantum spin systems, \emph{J. Math. Phys.} 54 (2013), 083301. \href{https://arxiv.org/abs/1301.0811}{arXiv:1301.0811}.
+\bibitem{Klausen} F. R. Klausen, On monotonicity and couplings of random currents and the loop-O(1)-model, \emph{ALEA Lat. Am. J. Probab. Math. Stat.} 19 (2022), 151--161. \href{https://arxiv.org/abs/2006.15897}{arXiv:2006.15897}.
+\bibitem{Star} Y. Shmalo, Monotonicity in the loop weight for the interchange process on a star, 2026. \url{https://doi.org/10.5281/zenodo.25634772}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{notation}
+\begingroup\small\pdflinkmargin=0pt
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.455\textwidth}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}@{}}
+\toprule Symbol & Meaning & Section & Definition \\ \midrule \endhead
+\bottomrule \endfoot
+$G$, $V$, $E$ & finite graph, its vertices and edges & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-process]{p.~\pageref*{d-process}} \\[3pt]
+$r_e$ & rate of the edge $e$ & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-process]{p.~\pageref*{d-process}} \\[3pt]
+$x,y$ & vertices; the ends of an edge & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-process]{p.~\pageref*{d-process}} \\[3pt]
+$\sigma$ & permutation at time one & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-process]{p.~\pageref*{d-process}} \\[3pt]
+$\mathbb P$, $\mathbb E$ & law and expectation without weight & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-process]{p.~\pageref*{d-process}} \\[3pt]
+$D$ & set of pinned vertices & \hyperref[s1]{\ref*{s1}} & pins, \hyperref[d-pin]{p.~\pageref*{d-pin}} \\[3pt]
+$j$ & the marked vertex & \hyperref[s1]{\ref*{s1}} & pins, \hyperref[d-pin]{p.~\pageref*{d-pin}} \\[3pt]
+$n_D(\sigma)$ & number of cycles not meeting the pinned set & \hyperref[s1]{\ref*{s1}} & pins, \hyperref[d-pin]{p.~\pageref*{d-pin}} \\[3pt]
+$H$ & the cycle of the marked vertex meets no pinned vertex & \hyperref[s1]{\ref*{s1}} & pins, \hyperref[d-pin]{p.~\pageref*{d-pin}} \\[3pt]
+$\theta$ & weight of a cycle & \hyperref[s1]{\ref*{s1}} & weighted law, \hyperref[d-ptheta]{p.~\pageref*{d-ptheta}} \\[3pt]
+$\mathbb P_\theta$, $A'$ & weighted law; an event & \hyperref[s1]{\ref*{s1}} & weighted law, \hyperref[d-ptheta]{p.~\pageref*{d-ptheta}} \\[3pt]
+$\Sigma$, $T_e$ & generator on spin space; exchange of the two spins of an edge & \hyperref[s1]{\ref*{s1}} & spins, \hyperref[d-spin]{p.~\pageref*{d-spin}} \\[3pt]
+$P_D$, $S^3_j$ & projection onto up spins on the pinned set; third spin component & \hyperref[s1]{\ref*{s1}} & spins, \hyperref[d-spin]{p.~\pageref*{d-spin}} \\[3pt]
+$p,q$; $A,B$ & sizes of the two cliques; their vertex sets & \hyperref[s1]{\ref*{s1}} & graph, \hyperref[d-graph]{p.~\pageref*{d-graph}} \\[3pt]
+$a,b$ & total rates from the marked vertex into the two cliques & \hyperref[s1]{\ref*{s1}} & graph, \hyperref[d-graph]{p.~\pageref*{d-graph}} \\[3pt]
+$\kappa$ & rate of an edge inside a clique & \hyperref[s1]{\ref*{s1}} & graph, \hyperref[d-graph]{p.~\pageref*{d-graph}} \\[3pt]
+$L$ & total rate $a+b$ of the rings at the marked vertex & \hyperref[s1]{\ref*{s1}} & word, \hyperref[d-word]{p.~\pageref*{d-word}} \\[3pt]
+$n$, $x_i$ & length of the random word; its letters & \hyperref[s1]{\ref*{s1}} & word, \hyperref[d-word]{p.~\pageref*{d-word}} \\[3pt]
+$R$, $W$, $Q$ & number of places where $B$ follows $A$; weight and conditional probability of a word & \hyperref[s1]{\ref*{s1}} & word, \hyperref[d-word]{p.~\pageref*{d-word}} \\[3pt]
+$\Phi_\theta(a,b)$, $\Phi_\theta$ & limit of the probability for large cliques & \hyperref[s1]{\ref*{s1}} & \hyperref[lim]{Theorem~\ref*{lim}} \\[3pt]
+$\varepsilon$ & bound on the chance that two rings move the same point & \hyperref[s1]{\ref*{s1}} & \hyperref[lim]{Theorem~\ref*{lim}} \\[3pt]
+$T$, $U$ & permutations made by the rings at the marked vertex and inside the cliques & \hyperref[s2]{\ref*{s2}} & split, \hyperref[d-TU]{p.~\pageref*{d-TU}} \\[3pt]
+$\mathcal G$, $\mathcal G_j$, $\mathcal G_c$, $\tau_e$ & generator in the group algebra, its two parts, a transposition & \hyperref[s2]{\ref*{s2}} & group, \hyperref[d-G]{p.~\pageref*{d-G}} \\[3pt]
+$S_A,S_B$, $g$ & groups of permutations of the cliques; an element & \hyperref[s2]{\ref*{s2}} & group, \hyperref[d-G]{p.~\pageref*{d-G}} \\[3pt]
+$r$ & number of points of the second clique entered from the first, with a correction & \hyperref[s3]{\ref*{s3}} & count, \hyperref[d-r]{p.~\pageref*{d-r}} \\[3pt]
+$(\theta)_r$, $C_\theta$, $(\theta)_q$ & rising factorials; a constant & \hyperref[s3]{\ref*{s3}} & weights, \hyperref[d-wh]{p.~\pageref*{d-wh}} \\[3pt]
+$w_\theta$, $h_\theta$ & average weight and conditional probability, given the rings at the marked vertex & \hyperref[s3]{\ref*{s3}} & weights, \hyperref[d-wh]{p.~\pageref*{d-wh}} \\[3pt]
+$f$, $\bar f$, $M$ & partial map of the second clique, its extension, and the values added & \hyperref[s3]{\ref*{s3}} & maps, \hyperref[d-f]{p.~\pageref*{d-f}} \\[3pt]
+$\rho$ & uniform permutation of the second clique & \hyperref[s3]{\ref*{s3}} & maps, \hyperref[d-rho]{p.~\pageref*{d-rho}} \\[3pt]
+$z_i$, $n_A$, $n_B$ & point moved by a ring; numbers of rings into the two cliques & \hyperref[s4]{\ref*{s4}} & rings, \hyperref[d-z]{p.~\pageref*{d-z}}, \hyperref[d-eps]{p.~\pageref*{d-eps}} \\[3pt]
+$m,\alpha,\beta$, $\emptyset$ & state of the chain; the value when the marked vertex is fixed & \hyperref[s5]{\ref*{s5}} & state, \hyperref[d-state]{p.~\pageref*{d-state}} \\[3pt]
+$X,Y$, $N$, $\alpha'$, $\delta$, $k$, $T'$ (Lemma~\ref*{chain}) & block chosen by a ring, the other block, its size, updated values & \hyperref[s5]{\ref*{s5}} & \hyperref[chain]{Lemma~\ref*{chain}}, \hyperref[d-Tp]{p.~\pageref*{d-Tp}} \\[3pt]
+$\mu_k$, $k$ (Proposition~\ref*{small}) & law of the state after $k$ rings; number of rings & \hyperref[s5]{\ref*{s5}} & evaluation, \hyperref[d-num]{p.~\pageref*{d-num}} \\[3pt]
+\end{longtable}
+\endgroup
+\end{document}
